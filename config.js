@@ -1,1 +1,1 @@
-
+window.SAMY_CFG={};
