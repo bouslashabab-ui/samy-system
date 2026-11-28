@@ -1,1 +1,52 @@
-
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Samy System Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--void:#0A0B0E;--surf:#14171F;--text:#F4F5F7;--mut:#8A94A6;--gold:#D4AF37;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}body{margin:0;background:var(--void);color:var(--text);font:15px 'Plus Jakarta Sans',sans-serif;padding:24px}
+h1,h2{font-family:Syne,sans-serif}h1{margin:0 0 4px}.sub{color:var(--mut);margin-bottom:24px}
+.box{max-width:960px;margin:0 auto}.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+input,textarea,select{width:100%;background:#0d1017;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--text);font:inherit}
+input:focus,textarea:focus{outline:0;border-color:var(--gold)}label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+button{background:var(--gold);color:#000;border:0;border-radius:99px;padding:10px 20px;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer}button.g{background:transparent;color:var(--text);border:1px solid var(--line)}button.d{background:#3a1717;color:#ff9a9a}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{background:transparent;color:var(--mut);border:1px solid var(--line)}.tabs button.on{background:var(--gold);color:#000;border-color:var(--gold)}
+.it{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}.it:last-child{border:0}
+.it small{color:var(--mut);display:block;margin-top:3px}.acts{display:flex;gap:8px;flex:none}.hide{display:none}.err{color:#ff7b7b}.ok{color:#59d88b}
+</style></head><body><div class="box">
+<h1>Samy System Admin</h1><div class="sub" id="who">Sign in to manage works and messages.</div>
+<div id="login" class="card" style="max-width:420px"><label>Password</label><input id="pw" type="password" autocomplete="current-password"><p><button id="go">Sign in</button> <span id="le" class="err"></span></p></div>
+<div id="app" class="hide">
+<div class="tabs"><button class="on" data-t="works">Works</button><button data-t="msgs">Messages</button><button class="g" id="out" style="margin-inline-start:auto">Sign out</button></div>
+<div id="works"><div class="card"><h2 id="fh" style="margin-top:0">Add work</h2>
+<div class="row"><div><label>Title (English)</label><input id="te"></div><div><label>Title (Arabic)</label><input id="ta" dir="rtl"></div></div>
+<div class="row"><div><label>Description (English)</label><textarea id="de" rows="3"></textarea></div><div><label>Description (Arabic)</label><textarea id="da" rows="3" dir="rtl"></textarea></div></div>
+<div class="row"><div><label>Tag English (e.g. Live)</label><input id="ge"></div><div><label>Tag Arabic</label><input id="ga" dir="rtl"></div></div>
+<div class="row"><div><label>Link (https://...)</label><input id="ur"></div><div><label>Order (small number first)</label><input id="so" type="number" value="10"></div></div>
+<label><input id="pub" type="checkbox" checked style="width:auto"> Published</label>
+<p><button id="save">Save</button> <button class="g" id="clr">Clear</button> <span id="se"></span></p></div>
+<div class="card" id="wl"></div></div>
+<div id="msgs" class="card hide"></div></div></div>
+<script>
+var tok=sessionStorage.getItem('samy_tok'),editId=null,$=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function api(p,o){o=o||{};o.headers=Object.assign({Authorization:'Bearer '+(tok||''),'Content-Type':'application/json'},o.headers||{});return fetch(p,o)}
+function show(){var on=!!tok;$('login').classList.toggle('hide',on);$('app').classList.toggle('hide',!on);if(on){$('who').textContent='Signed in.';loadW();loadM()}}
+$('go').onclick=function(){$('le').textContent='';fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('pw').value})}).then(function(r){return r.json()}).then(function(j){if(j.access_token){tok=j.access_token;sessionStorage.setItem('samy_tok',tok);$('pw').value='';show()}else $('le').textContent='Wrong email or password.'}).catch(function(){$('le').textContent='Network error.'})};
+$('out').onclick=function(){tok=null;sessionStorage.removeItem('samy_tok');show()};
+document.querySelectorAll('.tabs [data-t]').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs [data-t]').forEach(function(x){x.classList.toggle('on',x===b)});$('works').classList.toggle('hide',b.dataset.t!=='works');$('msgs').classList.toggle('hide',b.dataset.t!=='msgs')}});
+var W=[];
+function loadW(){api('/api/admin/works').then(function(r){if(r.status===401){tok=null;sessionStorage.removeItem('samy_tok');show();return}return r.json()}).then(function(j){if(!j)return;W=j;$('wl').innerHTML=j.length?j.map(function(w){return '<div class="it"><div><b>'+esc(w.title_en)+'</b> '+(w.published?'':'<small>(hidden)</small>')+'<small>'+esc(w.desc_en)+'</small><small>'+esc(w.url)+'</small></div><div class="acts"><button class="g" data-e="'+w.id+'">Edit</button><button class="d" data-x="'+w.id+'">Delete</button></div></div>'}).join(''):'<small>No works yet. The public site shows two built-in works until you add some.</small>'})}
+$('wl').onclick=function(e){var id=e.target.dataset.e||e.target.dataset.x;if(!id)return;if(e.target.dataset.x){if(confirm('Delete this work?'))api('/api/admin/works?id='+id,{method:'DELETE'}).then(loadW);return}
+var w=W.filter(function(x){return String(x.id)===id})[0];editId=id;$('fh').textContent='Edit work';['te:title_en','ta:title_ar','de:desc_en','da:desc_ar','ge:tag_en','ga:tag_ar','ur:url','so:sort'].forEach(function(p){p=p.split(':');$(p[0]).value=w[p[1]]==null?'':w[p[1]]});$('pub').checked=!!w.published;scrollTo(0,0)};
+function clr(){editId=null;$('fh').textContent='Add work';['te','ta','de','da','ge','ga','ur'].forEach(function(i){$(i).value=''});$('so').value=10;$('pub').checked=true}
+$('clr').onclick=clr;
+$('save').onclick=function(){var u=$('ur').value.trim();if(!$('te').value.trim()||!/^https?:\/\//i.test(u)){$('se').className='err';$('se').textContent='English title and a https:// link are required.';return}
+var b={title_en:$('te').value.trim(),title_ar:$('ta').value.trim()||null,desc_en:$('de').value.trim(),desc_ar:$('da').value.trim()||null,tag_en:$('ge').value.trim(),tag_ar:$('ga').value.trim()||null,url:u,sort:+$('so').value||10,published:$('pub').checked};
+var q=editId?api('/api/admin/works?id='+editId,{method:'PUT',body:JSON.stringify(b)}):api('/api/admin/works',{method:'POST',body:JSON.stringify(b)});
+q.then(function(r){if(r.ok){$('se').className='ok';$('se').textContent='Saved.';clr();loadW()}else{$('se').className='err';$('se').textContent='Could not save.'}})};
+function loadM(){api('/api/admin/messages').then(function(r){return r.ok?r.json():[]}).then(function(j){$('msgs').innerHTML=j.length?j.map(function(m){return '<div class="it"><div><b>'+esc(m.name)+'</b> <small>'+esc(m.contact)+' &middot; '+new Date(m.created_at).toLocaleString()+'</small><div style="margin-top:6px;white-space:pre-wrap">'+esc(m.message)+'</div></div><div class="acts"><button class="d" data-d="'+m.id+'">Delete</button></div></div>'}).join(''):'<small>No messages yet.</small>'})}
+$('msgs').onclick=function(e){var id=e.target.dataset.d;if(id&&confirm('Delete this message?'))api('/api/admin/messages?id='+id,{method:'DELETE'}).then(loadM)};
+show();
+</script></body></html>
