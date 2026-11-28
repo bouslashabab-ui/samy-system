@@ -1,163 +1,176 @@
 <!doctype html>
-<html lang="en" dir="ltr">
-<head>
-<meta charset="utf-8">
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Samy System | Software built for real work</title>
-<meta name="description" content="Samy System by Ahmed Samy: CMT Factory ERP and Zain Center education management. Bilingual, fast, and built for real operations.">
-<meta property="og:title" content="Samy System">
-<meta property="og:description" content="Two production systems: CMT Factory ERP and Zain Center. By Ahmed Samy.">
-<meta property="og:image" content="cmt-home-en-dark.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0B0E'/%3E%3Cpath d='M18 40c0 6 6 8 14 8s14-3 14-9c0-14-28-6-28-18 0-6 6-9 14-9s13 3 13 8' fill='none' stroke='%23D4AF37' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<div class="cursor" id="cursor"></div><div class="cursor-dot" id="cursorDot"></div>
-<div class="progress" id="progress"></div>
+<title>Samy System</title>
+<meta name="description" content="Samy System by Ahmed Samy: CMT Factory ERP and Zain Center.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111'/%3E%3Cpath d='M18 40c0 6 6 8 14 8s14-3 14-9c0-14-28-6-28-18 0-6 6-9 14-9s13 3 13 8' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--bg:#0b0b0d;--bg2:#131316;--ink:#f3f1ec;--mut:#8c8a86;--acc:#d9b45a;--line:rgba(255,255,255,.1);--card:#131316;--fd:'Syne',sans-serif;--fb:'Plus Jakarta Sans',sans-serif;--r:22px;--btn:#d9b45a;--btnt:#111}
+html[dir=rtl]{--fd:'Cairo',sans-serif;--fb:'IBM Plex Sans Arabic',sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .5s,color .5s}
+a{color:inherit;text-decoration:none}
+/* directions */
+body[data-d="2"]{--bg:#f2efe8;--bg2:#ffffff;--ink:#141414;--mut:#6d6a63;--acc:#e5391f;--line:rgba(0,0,0,.14);--card:#fff;--fd:'Space Grotesk',sans-serif;--r:4px;--btn:#141414;--btnt:#f2efe8}
+html[dir=rtl] body[data-d="2"]{--fd:'Cairo',sans-serif}
+body[data-d="3"]{--bg:#070b1c;--bg2:rgba(255,255,255,.06);--ink:#eef1ff;--mut:#98a1c8;--acc:#7c8cff;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.06);--fd:'Plus Jakarta Sans',sans-serif;--r:28px;--btn:linear-gradient(135deg,#7c8cff,#b06bff);--btnt:#fff}
+html[dir=rtl] body[data-d="3"]{--fd:'Cairo',sans-serif}
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.glow{position:absolute;width:640px;height:640px;border-radius:50%;filter:blur(120px);opacity:.28;background:var(--acc);left:var(--mx,50%);top:var(--my,20%);transform:translate(-50%,-50%);transition:left .6s ease-out,top .6s ease-out}
+body[data-d="2"] .glow{display:none}
+body[data-d="2"] .bgfx{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;opacity:.5}
+body[data-d="3"] .bgfx::before{content:"";position:absolute;width:70vw;height:70vw;left:-20vw;top:-25vw;background:radial-gradient(circle,#3b3fd8 0,transparent 60%);opacity:.5;filter:blur(40px);animation:fl 18s ease-in-out infinite alternate}
+body[data-d="3"] .bgfx::after{content:"";position:absolute;width:60vw;height:60vw;right:-20vw;bottom:-25vw;background:radial-gradient(circle,#a64bd6 0,transparent 60%);opacity:.4;filter:blur(40px);animation:fl 22s ease-in-out infinite alternate-reverse}
+@keyframes fl{to{transform:translate(8vw,6vw) scale(1.15)}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+nav{position:fixed;top:0;inset-inline:0;z-index:20;transition:.3s}
+nav.s{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font:800 17px var(--fd);letter-spacing:.04em;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+html[dir=rtl] .logo{letter-spacing:0}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--acc);display:grid;place-items:center;color:var(--btnt);font-style:normal;font-size:15px}
+body[data-d="3"] .logo i{background:linear-gradient(135deg,#7c8cff,#b06bff);color:#fff}
+body[data-d="2"] .logo i{border-radius:0;color:#fff}
+.nr{display:flex;gap:10px;align-items:center}
+.pill{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font:500 13px var(--fb);color:var(--ink);background:transparent;cursor:pointer;transition:.25s}
+.pill:hover{border-color:var(--acc);color:var(--acc)}
+.dsw{display:flex;gap:4px;border:1px solid var(--line);border-radius:99px;padding:3px}
+.dsw button{width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:var(--mut);font:600 12px var(--fb);cursor:pointer;transition:.25s}
+.dsw button.on{background:var(--ink);color:var(--bg)}
+.hero .wrap{width:100%}
+.hero{min-height:min(88vh,820px);display:flex;align-items:center;padding-top:110px}
+.eyebrow{font:500 13px var(--fb);color:var(--acc);letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+html[dir=rtl] .eyebrow{letter-spacing:0}
+h1{font-weight:800;font-size:clamp(44px,7.4vw,112px);font-family:var(--fd);line-height:.98;letter-spacing:-.03em}
+html[dir=rtl] h1{line-height:1.2;letter-spacing:0;font-weight:900}
+body[data-d="1"] h1 em{font-style:normal;color:var(--acc)}
+body[data-d="2"] h1{font-weight:700;letter-spacing:-.05em}
+body[data-d="2"] h1 em{font-style:normal;color:var(--acc)}
+body[data-d="3"] h1 em{font-style:normal;background:linear-gradient(120deg,#7c8cff,#d27bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.line{display:block;overflow:hidden}.line>span{display:block;transform:translateY(110%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.line:nth-child(2)>span{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.lead{max-width:520px;color:var(--mut);font-size:18px;margin-top:28px;opacity:0;animation:fi 1s .45s forwards}
+.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;opacity:0;animation:fi 1s .6s forwards}
+@keyframes fi{to{opacity:1}}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--btn);color:var(--btnt);border-radius:99px;padding:14px 26px;font:600 15px var(--fb);border:0;cursor:pointer;transition:transform .25s,box-shadow .25s}
+body[data-d="2"] .btn{border-radius:0}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px var(--acc)}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.o:hover{border-color:var(--acc);box-shadow:none}
+.proj{padding:90px 0;border-top:1px solid var(--line)}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:38px}
+.num{font:700 14px var(--fb);color:var(--acc);margin-bottom:10px;letter-spacing:.1em}
+h2{font-weight:800;font-size:clamp(38px,6vw,76px);font-family:var(--fd);letter-spacing:-.03em;line-height:1.05}
+html[dir=rtl] h2{letter-spacing:0;line-height:1.3;font-weight:900}
+.desc{max-width:420px;color:var(--mut);font-size:17px}
+.stage{display:grid;grid-template-columns:1fr;gap:26px}
+.frame{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.55);transform-style:preserve-3d;transition:transform .2s ease-out;will-change:transform}
+body[data-d="3"] .frame{backdrop-filter:blur(18px)}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.bar b{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar b:first-child{background:#ff5f57}.bar b:nth-child(2){background:#febc2e}.bar b:nth-child(3){background:#28c840}
+.bar span{margin-inline-start:12px;font:500 12px var(--fb);color:var(--mut);direction:ltr}
+.shot{position:relative;aspect-ratio:16/9;background:#000}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s}
+.shot img.on{opacity:1}
+.meta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:99px;padding:8px 16px;font:500 13px var(--fb);cursor:pointer;transition:.25s}
+body[data-d="2"] .tabs button{border-radius:0}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);margin-top:8px}
+.facts div{padding:20px 18px 0 0;font-size:15px;color:var(--mut)}
+html[dir=rtl] .facts div{padding:20px 0 0 18px}
+.facts b{display:block;color:var(--ink);font:700 16px var(--fd);margin-bottom:3px}
+.contact{padding:100px 0 60px;border-top:1px solid var(--line)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:40px}
+.ci a.row{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);font-size:18px;transition:.25s}
+.ci a.row:hover{color:var(--acc);padding-inline-start:10px}
+.ci small{color:var(--mut);font-size:13px}
+form{display:grid;gap:12px}
+input,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r)/2);padding:15px 16px;color:var(--ink);font:inherit;transition:.25s}
+input:focus,textarea:focus{outline:0;border-color:var(--acc)}
+.hp{position:absolute;left:-9999px;opacity:0}
+.note{min-height:22px;font-size:14px;color:var(--mut)}.note.ok{color:#43c27a}.note.err{color:#ff7a6b}
+footer{padding:30px 0 50px;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:820px){.facts{grid-template-columns:1fr 1fr}.cg{grid-template-columns:1fr}.dsw button{width:26px;height:26px}.nr{gap:6px}.wrap{padding:0 20px}.pill{padding:7px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.line>span,.lead,.cta,.rv{opacity:1;transform:none}}
+</style></head><body data-d="1">
+<div class="bgfx"><div class="glow"></div></div>
+<nav id="nav"><div class="wrap"><a class="logo" href="#top"><i>S</i><span data-i="brand">Samy System</span></a>
+<div class="nr"><div class="dsw" id="dsw" title="Design"><button data-d="1">1</button><button data-d="2">2</button><button data-d="3">3</button></div><button class="pill" id="lang">عربي</button></div></div></nav>
+<header class="hero" id="top"><div class="wrap">
+<div class="eyebrow" data-i="eyebrow">By Ahmed Samy</div>
+<h1><span class="line"><span data-i="h1a">Two systems.</span></span><span class="line"><span><em data-i="h1b">Built and running.</em></span></span></h1>
+<p class="lead" data-i="lead">A garment factory system and an education center system. Both live, both in Arabic and English.</p>
+<div class="cta"><a class="btn" href="#factory" data-i="see">See the systems</a><a class="btn o" href="#contact" data-i="talk">Contact</a></div>
+</div></header>
 
-<header class="nav" id="nav">
-  <a href="#top" class="brand"><span class="mark">S</span><span class="brand-t">SAMY<b>SYSTEM</b></span></a>
-  <nav class="links">
-    <a href="#factory" data-i18n="nav_factory">Factory</a>
-    <a href="#center" data-i18n="nav_center">Center</a>
-    <a href="#compare" data-i18n="nav_compare">Compare</a>
-    <a href="#about" data-i18n="nav_about">About</a>
-    <a href="#contact" data-i18n="nav_contact">Contact</a>
-  </nav>
-  <button class="lang" id="langBtn" aria-label="Language"><span id="langLabel">عربي</span></button>
-</header>
+<section class="proj" id="factory"><div class="wrap">
+<div class="ph rv"><div><div class="num">01</div><h2 data-i="f_t">CMT Factory</h2></div><p class="desc" data-i="f_d">Management system for a cut, make and trim garment factory. Runs on web, Android and Windows.</p></div>
+<div class="stage rv"><div class="frame" data-tilt><div class="bar"><b></b><b></b><b></b><span>cmt-factory.pages.dev</span></div><div class="shot" data-g="cmt"></div></div>
+<div class="meta"><div class="tabs" data-tabs="cmt"></div><a class="btn" id="fl" href="https://cmt-factory.pages.dev/" target="_blank" rel="noopener"><span data-i="visit">Open the site</span> &rarr;</a></div>
+<div class="facts"><div><b data-i="f1t">Fabric receipt</b><span data-i="f1d">Customer rolls by length, weight and color.</span></div><div><b data-i="f2t">Cutting</b><span data-i="f2d">Cutting orders with sizes, plies and waste.</span></div><div><b data-i="f3t">Production</b><span data-i="f3d">Stage by stage, until delivery.</span></div><div><b data-i="f4t">Invoices</b><span data-i="f4d">Delivery notes and per-piece invoices.</span></div></div></div>
+</div></section>
 
-<main id="top">
-<section class="hero">
-  <canvas id="weave"></canvas>
-  <div class="hero-in">
-    <p class="eyebrow reveal" data-i18n="hero_eyebrow">Samy System · Software studio</p>
-    <h1 class="reveal"><span data-i18n="hero_h1a">Systems built</span><br><em data-i18n="hero_h1b">for precision.</em></h1>
-    <p class="lead reveal" data-i18n="hero_lead">Two production systems, designed and programmed by Ahmed Samy: a garment factory ERP and an education center platform. Fast, bilingual, and made for daily use.</p>
-    <div class="cta reveal">
-      <a class="btn magnetic gold" href="#factory"><span data-i18n="hero_cta1">See the work</span></a>
-      <a class="btn magnetic ghost" href="#contact"><span data-i18n="hero_cta2">Start a project</span></a>
-    </div>
-    <div class="stats reveal">
-      <div><b data-count="2">0</b><span data-i18n="st1">live systems</span></div>
-      <div><b data-count="2">0</b><span data-i18n="st2">languages, RTL ready</span></div>
-      <div><b data-count="3">0</b><span data-i18n="st3">platforms: web, Android, Windows</span></div>
-    </div>
-  </div>
-  <div class="scroll-hint"><i></i></div>
-</section>
+<section class="proj" id="center"><div class="wrap">
+<div class="ph rv"><div><div class="num">02</div><h2 data-i="c_t">Zain Center</h2></div><p class="desc" data-i="c_d">Management system for an education center: students, attendance, fees and exams.</p></div>
+<div class="stage rv"><div class="frame" data-tilt><div class="bar"><b></b><b></b><b></b><span>darsy-center.pages.dev</span></div><div class="shot" data-g="zain"></div></div>
+<div class="meta"><div class="tabs" data-tabs="zain"></div><a class="btn" id="cl" href="https://darsy-center.pages.dev/landing.html" target="_blank" rel="noopener"><span data-i="visit">Open the site</span> &rarr;</a></div>
+<div class="facts"><div><b data-i="c1t">Students</b><span data-i="c1d">Groups, teachers and weekly schedule.</span></div><div><b data-i="c2t">Attendance</b><span data-i="c2d">One-tap attendance, fees and arrears.</span></div><div><b data-i="c3t">Exams</b><span data-i="c3d">Results and printable reports.</span></div><div><b data-i="c4t">Parents</b><span data-i="c4d">WhatsApp alerts for absence and late fees.</span></div></div></div>
+</div></section>
 
-<div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
-
-<section class="product" id="factory">
-  <div class="sec-head reveal">
-    <span class="idx">01</span>
-    <h2 data-i18n="f_h">Manufacturing, under control.</h2>
-    <p data-i18n="f_p">CMT Factory runs a cut-make-trim garment factory from the first roll of fabric to the final invoice. The fabric belongs to the customer, so the system tracks it that way.</p>
-  </div>
-  <div class="showcase">
-    <div class="device reveal tilt" data-tilt>
-      <div class="bar"><i></i><i></i><i></i><span>cmt-factory.pages.dev</span></div>
-      <div class="swap" id="swapF">
-        <img src="cmt-home-en-dark.webp" alt="CMT Factory dashboard, dark theme, English" class="on" loading="lazy">
-        <img src="cmt-home-ar.webp" alt="CMT Factory dashboard, Arabic, light theme" loading="lazy">
-        <img src="cmt-themes.webp" alt="CMT Factory theme picker" loading="lazy">
-        <img src="cmt-login-d.webp" alt="CMT Factory login" loading="lazy">
-      </div>
-      <div class="dots" id="dotsF"></div>
-    </div>
-    <div class="feat reveal">
-      <ul id="featF"></ul>
-      <div class="cta">
-        <a class="btn magnetic gold" target="_blank" rel="noopener" href="https://cmt-factory.pages.dev/"><span data-i18n="open_live">Open live site</span></a>
-        <a class="btn magnetic ghost" target="_blank" rel="noopener" href="https://github.com/bouslashabab-ui/cmt-factory/releases/tag/apps-v1.0"><span data-i18n="get_apps">Android + Windows apps</span></a>
-      </div>
-    </div>
-  </div>
-  <div class="flow reveal" id="flowF"></div>
-</section>
-
-<section class="product alt" id="center">
-  <div class="sec-head reveal">
-    <span class="idx">02</span>
-    <h2 data-i18n="z_h">Education. Organized.</h2>
-    <p data-i18n="z_p">Zain Center manages students, groups, attendance, fees and exams in one connected place, with parent alerts over WhatsApp and a cinematic, animated interface.</p>
-  </div>
-  <div class="showcase rev">
-    <div class="stack reveal">
-      <div class="device tilt" data-tilt>
-        <div class="bar"><i></i><i></i><i></i><span>darsy-center.pages.dev</span></div>
-        <div class="swap" id="swapZ">
-          <img src="zain-landing-d.webp" alt="Zain Center login with animated students" class="on" loading="lazy">
-          <img src="zain-dashboard.webp" alt="Zain Center dashboard" loading="lazy">
-        </div>
-        <div class="dots" id="dotsZ"></div>
-      </div>
-      <div class="phone tilt" data-tilt><img src="zain-login-m.webp" alt="Zain Center on a phone" loading="lazy"></div>
-    </div>
-    <div class="feat reveal">
-      <ul id="featZ"></ul>
-      <div class="cta">
-        <a class="btn magnetic gold" target="_blank" rel="noopener" href="https://darsy-center.pages.dev/landing.html"><span data-i18n="open_live">Open live site</span></a>
-        <a class="btn magnetic ghost" target="_blank" rel="noopener" href="https://github.com/bouslashabab-ui/darsy-center/releases/tag/builds"><span data-i18n="get_apps">Android + Windows apps</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="compare" id="compare">
-  <div class="sec-head reveal">
-    <span class="idx">03</span>
-    <h2 data-i18n="c_h">Two products. One standard.</h2>
-  </div>
-  <div class="table reveal" id="cmpTable"></div>
-</section>
-
-<section class="works" id="works">
-  <div class="sec-head reveal">
-    <span class="idx">04</span>
-    <h2 data-i18n="w_h">All works</h2>
-    <p data-i18n="w_p">Every project in the Samy System portfolio, kept up to date from the admin dashboard.</p>
-  </div>
-  <div class="cards" id="worksGrid"></div>
-</section>
-
-<section class="about" id="about">
-  <div class="sec-head reveal">
-    <span class="idx">05</span>
-    <h2 data-i18n="a_h">The mind behind the systems.</h2>
-    <p data-i18n="a_p">Ahmed Samy designs and programs software that makes daily work easier. Every screen is built for the person who uses it for six hours a day, on a laptop or a phone, in Arabic or English.</p>
-  </div>
-  <div class="pillars reveal" id="pillars"></div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="sec-head reveal">
-    <span class="idx">06</span>
-    <h2 data-i18n="ct_h">Have a system in mind?</h2>
-    <p data-i18n="ct_p">Tell me what you need to run. Your message goes straight to Ahmed.</p>
-  </div>
-  <form id="cform" class="form reveal" novalidate>
-    <label><span data-i18n="f_name">Name</span><input name="name" required maxlength="80" autocomplete="name"></label>
-    <label><span data-i18n="f_contact">Email or phone</span><input name="contact" required maxlength="120" autocomplete="email"></label>
-    <label class="full"><span data-i18n="f_msg">What do you need?</span><textarea name="message" rows="5" required maxlength="2000"></textarea></label>
-    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-    <button class="btn magnetic gold" type="submit"><span data-i18n="f_send">Send message</span></button>
-    <p class="note" id="fnote" role="status"></p>
-  </form>
-</section>
-</main>
-
-<footer class="foot">
-  <span>SAMY SYSTEM © 2026</span>
-  <span data-i18n="foot">Designed &amp; programmed by Ahmed Samy</span>
-  <a href="admin.html" class="adm" data-i18n="admin">Admin</a>
-</footer>
-
-<script src="shots1.js"></script><script src="shots2.js"></script><script src="config.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<section class="contact" id="contact"><div class="wrap">
+<div class="num rv">03</div><h2 class="rv" data-i="k_t">Contact</h2>
+<div class="cg rv"><div class="ci">
+<a class="row" href="https://wa.me/201113813156" target="_blank" rel="noopener"><span>WhatsApp</span><span dir="ltr">+20 111 381 3156</span></a>
+<a class="row" href="tel:+201113813156"><span data-i="call">Call</span><span dir="ltr">+20 111 381 3156</span></a>
+<a class="row" href="https://www.facebook.com/AHMHED" target="_blank" rel="noopener"><span>Facebook</span><span dir="ltr">AHMHED</span></a></div>
+<form id="cf"><input name="name" data-p="p_n" required maxlength="120"><input name="contact" data-p="p_c" required maxlength="160"><textarea name="message" rows="4" data-p="p_m" required maxlength="3000"></textarea><input class="hp" name="website" tabindex="-1" autocomplete="off"><div><button class="btn" type="submit" data-i="send">Send</button></div><div class="note" id="fn"></div></form></div>
+<footer><span>Samy System &copy; 2026</span><span data-i="foot">Designed and programmed by Ahmed Samy</span><a href="admin.html">Admin</a></footer>
+</div></section>
+<script src="shots1.js"></script><script src="shots2.js"></script>
+<script>
+var D={en:{brand:'Samy System',eyebrow:'By Ahmed Samy',h1a:'Two systems.',h1b:'Built and running.',lead:'A garment factory system and an education center system. Both live, both in Arabic and English.',see:'See the systems',talk:'Contact',
+f_t:'CMT Factory',f_d:'Management system for a cut, make and trim garment factory. Runs on web, Android and Windows.',f1t:'Fabric receipt',f1d:'Customer rolls by length, weight and color.',f2t:'Cutting',f2d:'Cutting orders with sizes, plies and waste.',f3t:'Production',f3d:'Stage by stage, until delivery.',f4t:'Invoices',f4d:'Delivery notes and per-piece invoices.',
+c_t:'Zain Center',c_d:'Management system for an education center: students, attendance, fees and exams.',c1t:'Students',c1d:'Groups, teachers and weekly schedule.',c2t:'Attendance',c2d:'One-tap attendance, fees and arrears.',c3t:'Exams',c3d:'Results and printable reports.',c4t:'Parents',c4d:'WhatsApp alerts for absence and late fees.',
+visit:'Open the site',k_t:'Contact',call:'Call',send:'Send',foot:'Designed and programmed by Ahmed Samy',p_n:'Name',p_c:'Phone or email',p_m:'Message',sending:'Sending...',sent:'Sent. Thank you.',fail:'Could not send. Try WhatsApp.',inv:'Fill all fields.',
+tabs:{cmt:['Dashboard','Production','Cutting'],zain:['Landing','Dashboard','Login']},btn:'عربي'},
+ar:{brand:'سامي سيستم',eyebrow:'من أحمد سامي',h1a:'نظامان.',h1b:'مبنيان وشغالان.',lead:'نظام لمصنع ملابس ونظام لسنتر تعليمي. الاتنين شغالين ومتاحين بالعربي والإنجليزي.',see:'شوف الأنظمة',talk:'تواصل',
+f_t:'مصنع CMT',f_d:'نظام إدارة لمصنع قص وتشغيل ملابس. شغال على الويب والأندرويد والويندوز.',f1t:'استلام القماش',f1d:'رولات العميل بالطول والوزن واللون.',f2t:'القص',f2d:'أوامر قص بالمقاسات والطبقات والهالك.',f3t:'الإنتاج',f3d:'مرحلة بمرحلة لحد التسليم.',f4t:'الفواتير',f4d:'إذن تسليم وفاتورة لكل قطعة.',
+c_t:'سنتر زين',c_d:'نظام إدارة لسنتر تعليمي: طلاب وحضور ومصاريف وامتحانات.',c1t:'الطلاب',c1d:'مجموعات ومدرسين وجدول أسبوعي.',c2t:'الحضور',c2d:'حضور بضغطة واحدة والمصاريف والمتأخرات.',c3t:'الامتحانات',c3d:'نتائج وتقارير قابلة للطباعة.',c4t:'أولياء الأمور',c4d:'رسائل واتساب للغياب والمصاريف المتأخرة.',
+visit:'افتح الموقع',k_t:'تواصل',call:'اتصال',send:'إرسال',foot:'تصميم وبرمجة أحمد سامي',p_n:'الاسم',p_c:'الموبايل أو الإيميل',p_m:'الرسالة',sending:'جاري الإرسال...',sent:'اتبعت. شكرا.',fail:'الرسالة ماتبعتش. جرب واتساب.',inv:'املأ كل الخانات.',
+tabs:{cmt:['الرئيسية','الإنتاج','القص'],zain:['الصفحة','لوحة التحكم','الدخول']},btn:'English'}};
+var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
+var lang=localStorage.getItem('samy_lang')||'en',dsn=(location.search.match(/d=([123])/)||[])[1]||localStorage.getItem('samy_d')||'1';
+if(location.hash==='#ar')lang='ar';
+var G={cmt:['cmt-home-en-dark','cmt-production','cmt-cuts'],zain:['zain-landing-d','zain-dashboard','zain-login-d']},cur={cmt:0,zain:0},timers={};
+function build(){Object.keys(G).forEach(function(k){var s=$('[data-g='+k+']');s.innerHTML=G[k].map(function(n,i){return'<img alt="" data-n="'+n+'" class="'+(i===cur[k]?'on':'')+'">'}).join('');$$('[data-g='+k+'] img').forEach(function(im){im.src=(window.SHOTS||{})[im.dataset.n]||''})})}
+function tabs(){Object.keys(G).forEach(function(k){var t=$('[data-tabs='+k+']'),L=D[lang].tabs[k];t.innerHTML=L.map(function(x,i){return'<button class="'+(i===cur[k]?'on':'')+'" data-k="'+k+'" data-i2="'+i+'">'+x+'</button>'}).join('')})}
+function show(k,i){cur[k]=i;$$('[data-g='+k+'] img').forEach(function(im,j){im.classList.toggle('on',j===i)});$$('[data-tabs='+k+'] button').forEach(function(b,j){b.classList.toggle('on',j===i)})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b){show(b.dataset.k,+b.dataset.i2);clearInterval(timers[b.dataset.k])}});
+Object.keys(G).forEach(function(k){timers[k]=setInterval(function(){show(k,(cur[k]+1)%3)},4500)});
+function render(){var d=D[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+$$('[data-i]').forEach(function(e){if(d[e.dataset.i]!=null)e.textContent=d[e.dataset.i]});$$('[data-p]').forEach(function(e){e.placeholder=d[e.dataset.p]});$('#lang').textContent=d.btn;document.title=d.brand;tabs();
+$$('#dsw button').forEach(function(b){b.classList.toggle('on',b.dataset.d===dsn)});document.body.dataset.d=dsn}
+$('#lang').onclick=function(){lang=lang==='ar'?'en':'ar';localStorage.setItem('samy_lang',lang);render()};
+$$('#dsw button').forEach(function(b){b.onclick=function(){dsn=b.dataset.d;localStorage.setItem('samy_d',dsn);render()}});
+build();render();
+/* effects */
+addEventListener('scroll',function(){$('#nav').classList.toggle('s',scrollY>30)},{passive:true});
+addEventListener('pointermove',function(e){var g=$('.glow');document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px')});
+$$('[data-tilt]').forEach(function(f){f.addEventListener('pointermove',function(e){var r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;f.style.transform='perspective(1200px) rotateY('+x*5+'deg) rotateX('+(-y*5)+'deg)'});f.addEventListener('pointerleave',function(){f.style.transform=''})});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+$$('.rv').forEach(function(e){if(location.hash.indexOf('shot')>0||location.hash==='#shot')e.classList.add('in');else io.observe(e)});
+/* contact */
+$('#cf').addEventListener('submit',function(e){e.preventDefault();var f=e.target,d=D[lang],n=$('#fn');if(f.website.value)return;
+var v={name:f.name.value.trim(),contact:f.contact.value.trim(),message:f.message.value.trim(),lang:lang};if(!v.name||!v.contact||!v.message){n.className='note err';n.textContent=d.inv;return}
+n.className='note';n.textContent=d.sending;
+fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)}).then(function(r){if(r.ok){n.className='note ok';n.textContent=d.sent;f.reset()}else{n.className='note err';n.textContent=d.fail}}).catch(function(){n.className='note err';n.textContent=d.fail})});
+</script></body></html>
