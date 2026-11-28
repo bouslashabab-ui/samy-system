@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Samy System | Software built for real work</title>
+<meta name="description" content="Samy System by Ahmed Samy: CMT Factory ERP and Zain Center education management. Bilingual, fast, and built for real operations.">
+<meta property="og:title" content="Samy System">
+<meta property="og:description" content="Two production systems: CMT Factory ERP and Zain Center. By Ahmed Samy.">
+<meta property="og:image" content="cmt-home-en-dark.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0B0E'/%3E%3Cpath d='M18 40c0 6 6 8 14 8s14-3 14-9c0-14-28-6-28-18 0-6 6-9 14-9s13 3 13 8' fill='none' stroke='%23D4AF37' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="cursor" id="cursor"></div><div class="cursor-dot" id="cursorDot"></div>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand"><span class="mark">S</span><span class="brand-t">SAMY<b>SYSTEM</b></span></a>
+  <nav class="links">
+    <a href="#factory" data-i18n="nav_factory">Factory</a>
+    <a href="#center" data-i18n="nav_center">Center</a>
+    <a href="#compare" data-i18n="nav_compare">Compare</a>
+    <a href="#about" data-i18n="nav_about">About</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+  </nav>
+  <button class="lang" id="langBtn" aria-label="Language"><span id="langLabel">عربي</span></button>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas id="weave"></canvas>
+  <div class="hero-in">
+    <p class="eyebrow reveal" data-i18n="hero_eyebrow">Samy System · Software studio</p>
+    <h1 class="reveal"><span data-i18n="hero_h1a">Systems built</span><br><em data-i18n="hero_h1b">for precision.</em></h1>
+    <p class="lead reveal" data-i18n="hero_lead">Two production systems, designed and programmed by Ahmed Samy: a garment factory ERP and an education center platform. Fast, bilingual, and made for daily use.</p>
+    <div class="cta reveal">
+      <a class="btn magnetic gold" href="#factory"><span data-i18n="hero_cta1">See the work</span></a>
+      <a class="btn magnetic ghost" href="#contact"><span data-i18n="hero_cta2">Start a project</span></a>
+    </div>
+    <div class="stats reveal">
+      <div><b data-count="2">0</b><span data-i18n="st1">live systems</span></div>
+      <div><b data-count="2">0</b><span data-i18n="st2">languages, RTL ready</span></div>
+      <div><b data-count="3">0</b><span data-i18n="st3">platforms: web, Android, Windows</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><i></i></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+<section class="product" id="factory">
+  <div class="sec-head reveal">
+    <span class="idx">01</span>
+    <h2 data-i18n="f_h">Manufacturing, under control.</h2>
+    <p data-i18n="f_p">CMT Factory runs a cut-make-trim garment factory from the first roll of fabric to the final invoice. The fabric belongs to the customer, so the system tracks it that way.</p>
+  </div>
+  <div class="showcase">
+    <div class="device reveal tilt" data-tilt>
+      <div class="bar"><i></i><i></i><i></i><span>cmt-factory.pages.dev</span></div>
+      <div class="swap" id="swapF">
+        <img src="cmt-home-en-dark.webp" alt="CMT Factory dashboard, dark theme, English" class="on" loading="lazy">
+        <img src="cmt-home-ar.webp" alt="CMT Factory dashboard, Arabic, light theme" loading="lazy">
+        <img src="cmt-themes.webp" alt="CMT Factory theme picker" loading="lazy">
+        <img src="cmt-login-d.webp" alt="CMT Factory login" loading="lazy">
+      </div>
+      <div class="dots" id="dotsF"></div>
+    </div>
+    <div class="feat reveal">
+      <ul id="featF"></ul>
+      <div class="cta">
+        <a class="btn magnetic gold" target="_blank" rel="noopener" href="https://cmt-factory.pages.dev/"><span data-i18n="open_live">Open live site</span></a>
+        <a class="btn magnetic ghost" target="_blank" rel="noopener" href="https://github.com/bouslashabab-ui/cmt-factory/releases/tag/apps-v1.0"><span data-i18n="get_apps">Android + Windows apps</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="flow reveal" id="flowF"></div>
+</section>
+
+<section class="product alt" id="center">
+  <div class="sec-head reveal">
+    <span class="idx">02</span>
+    <h2 data-i18n="z_h">Education. Organized.</h2>
+    <p data-i18n="z_p">Zain Center manages students, groups, attendance, fees and exams in one connected place, with parent alerts over WhatsApp and a cinematic, animated interface.</p>
+  </div>
+  <div class="showcase rev">
+    <div class="stack reveal">
+      <div class="device tilt" data-tilt>
+        <div class="bar"><i></i><i></i><i></i><span>darsy-center.pages.dev</span></div>
+        <div class="swap" id="swapZ">
+          <img src="zain-landing-d.webp" alt="Zain Center login with animated students" class="on" loading="lazy">
+          <img src="zain-dashboard.webp" alt="Zain Center dashboard" loading="lazy">
+        </div>
+        <div class="dots" id="dotsZ"></div>
+      </div>
+      <div class="phone tilt" data-tilt><img src="zain-login-m.webp" alt="Zain Center on a phone" loading="lazy"></div>
+    </div>
+    <div class="feat reveal">
+      <ul id="featZ"></ul>
+      <div class="cta">
+        <a class="btn magnetic gold" target="_blank" rel="noopener" href="https://darsy-center.pages.dev/landing.html"><span data-i18n="open_live">Open live site</span></a>
+        <a class="btn magnetic ghost" target="_blank" rel="noopener" href="https://github.com/bouslashabab-ui/darsy-center/releases/tag/builds"><span data-i18n="get_apps">Android + Windows apps</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="compare" id="compare">
+  <div class="sec-head reveal">
+    <span class="idx">03</span>
+    <h2 data-i18n="c_h">Two products. One standard.</h2>
+  </div>
+  <div class="table reveal" id="cmpTable"></div>
+</section>
+
+<section class="works" id="works">
+  <div class="sec-head reveal">
+    <span class="idx">04</span>
+    <h2 data-i18n="w_h">All works</h2>
+    <p data-i18n="w_p">Every project in the Samy System portfolio, kept up to date from the admin dashboard.</p>
+  </div>
+  <div class="cards" id="worksGrid"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="sec-head reveal">
+    <span class="idx">05</span>
+    <h2 data-i18n="a_h">The mind behind the systems.</h2>
+    <p data-i18n="a_p">Ahmed Samy designs and programs software that makes daily work easier. Every screen is built for the person who uses it for six hours a day, on a laptop or a phone, in Arabic or English.</p>
+  </div>
+  <div class="pillars reveal" id="pillars"></div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="sec-head reveal">
+    <span class="idx">06</span>
+    <h2 data-i18n="ct_h">Have a system in mind?</h2>
+    <p data-i18n="ct_p">Tell me what you need to run. Your message goes straight to Ahmed.</p>
+  </div>
+  <form id="cform" class="form reveal" novalidate>
+    <label><span data-i18n="f_name">Name</span><input name="name" required maxlength="80" autocomplete="name"></label>
+    <label><span data-i18n="f_contact">Email or phone</span><input name="contact" required maxlength="120" autocomplete="email"></label>
+    <label class="full"><span data-i18n="f_msg">What do you need?</span><textarea name="message" rows="5" required maxlength="2000"></textarea></label>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <button class="btn magnetic gold" type="submit"><span data-i18n="f_send">Send message</span></button>
+    <p class="note" id="fnote" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer class="foot">
+  <span>SAMY SYSTEM © 2026</span>
+  <span data-i18n="foot">Designed &amp; programmed by Ahmed Samy</span>
+  <a href="admin.html" class="adm" data-i18n="admin">Admin</a>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
